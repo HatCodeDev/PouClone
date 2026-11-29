@@ -60,61 +60,64 @@ for (var _i = 0; _i < array_length(falling_items); _i++) {
 // ========================================================
 // 3. POU EN EL JUEGO (Con soporte para parpadeo al ser golpeado)
 // ========================================================
-// Sombra de Pou en el césped
-draw_set_alpha(0.32);
-draw_set_color(c_black);
-draw_ellipse(pou_x - 45, 1134, pou_x + 45, 1148, false);
-draw_set_alpha(1.0);
+// Dibujar al jugador solo si no está la pantalla de GameOver para evitar duplicarlo en el fondo
+if (game_state != state_gameover) {
+    // Sombra de Pou en el césped
+    draw_set_alpha(0.32);
+    draw_set_color(c_black);
+    draw_ellipse(pou_x - 45, 1134, pou_x + 45, 1148, false);
+    draw_set_alpha(1.0);
 
-// Parpadeo de invulnerabilidad tras daño
-var _pou_alpha = (invulnerable_timer > 0 && (invulnerable_timer mod 6 < 3)) ? 0.45 : 1.0;
-draw_set_alpha(_pou_alpha);
+    // Parpadeo de invulnerabilidad tras daño
+    var _pou_alpha = (invulnerable_timer > 0 && (invulnerable_timer mod 6 < 3)) ? 0.45 : 1.0;
+    draw_set_alpha(_pou_alpha);
 
-// Dibujo del sprite de Pou
-draw_sprite_ext(spr_pou_emociones, pou_emotion, pou_x + head_shake_x + shake_x, pou_y + shake_y, pou_scale_x, pou_scale_y, 0, c_white, _pou_alpha);
+    // Dibujo del sprite de Pou
+    draw_sprite_ext(spr_pou_emociones, pou_emotion, pou_x + head_shake_x + shake_x, pou_y + shake_y, pou_scale_x, pou_scale_y, 0, c_white, _pou_alpha);
 
-// 1. Ropa / Pajarita
-if (variable_global_exists("pou_ropa") && global.pou_ropa != -1) {
-    var _ropa_y = pou_y + shake_y - 95 * pou_scale_y;
-    draw_sprite_ext(global.pou_ropa, 0, pou_x + head_shake_x + shake_x, _ropa_y, pou_scale_x * 0.85, pou_scale_y * 0.85, 0, c_white, _pou_alpha);
-}
-
-// 2. Bigote
-if (variable_global_exists("pou_bigote") && global.pou_bigote != -1) {
-    var _bigote_y = pou_y + shake_y - 173 * pou_scale_y;
-    draw_sprite_ext(global.pou_bigote, 0, pou_x + head_shake_x + shake_x, _bigote_y, pou_scale_x * 0.75, pou_scale_y * 0.75, 0, c_white, _pou_alpha);
-}
-
-// 3. Lentes equipados si existen (con altura correcta en los ojos)
-if (variable_global_exists("pou_lentes") && global.pou_lentes != -1) {
-    var _glasses_y = pou_y + shake_y - 228.5 * pou_scale_y;
-    draw_sprite_ext(global.pou_lentes, 0, pou_x + head_shake_x + shake_x, _glasses_y, pou_scale_x * 0.72, pou_scale_y * 0.72, 0, c_white, _pou_alpha);
-}
-
-// 4. Sombrero equipado si existe (con altura correcta en la cabeza)
-if (variable_global_exists("pou_sombrero") && global.pou_sombrero != -1) {
-    var _hat_y_off = 330;
-    var _hat_scale = 0.78;
-    if (global.pou_sombrero == spr_sombrero_bruja || global.pou_sombrero == spr_sombrero_fiesta) {
-        _hat_y_off = 345;
-        _hat_scale = 0.80;
-    } else if (global.pou_sombrero == spr_sombrero_copa) {
-        _hat_y_off = 320;
-        _hat_scale = 0.76;
-    } else if (global.pou_sombrero == spr_sombrero_lana) {
-        _hat_y_off = 325;
-        _hat_scale = 0.78;
-    } else if (global.pou_sombrero == spr_sombrero_azul) {
-        _hat_y_off = 330;
-        _hat_scale = 0.76;
-    } else if (global.pou_sombrero == spr_sombrero_negro) {
-        _hat_y_off = 330;
-        _hat_scale = 0.78;
+    // 1. Ropa / Pajarita
+    if (variable_global_exists("pou_ropa") && global.pou_ropa != -1) {
+        var _ropa_y = pou_y + shake_y - 95 * pou_scale_y;
+        draw_sprite_ext(global.pou_ropa, 0, pou_x + head_shake_x + shake_x, _ropa_y, pou_scale_x * 0.85, pou_scale_y * 0.85, 0, c_white, _pou_alpha);
     }
-    var _hat_y = pou_y + shake_y - _hat_y_off * pou_scale_y;
-    draw_sprite_ext(global.pou_sombrero, 0, pou_x + head_shake_x + shake_x, _hat_y, pou_scale_x * _hat_scale, pou_scale_y * _hat_scale, 0, c_white, _pou_alpha);
+
+    // 2. Bigote
+    if (variable_global_exists("pou_bigote") && global.pou_bigote != -1) {
+        var _bigote_y = pou_y + shake_y - 173 * pou_scale_y;
+        draw_sprite_ext(global.pou_bigote, 0, pou_x + head_shake_x + shake_x, _bigote_y, pou_scale_x * 0.75, pou_scale_y * 0.75, 0, c_white, _pou_alpha);
+    }
+
+    // 3. Lentes equipados si existen (con altura correcta en los ojos)
+    if (variable_global_exists("pou_lentes") && global.pou_lentes != -1) {
+        var _glasses_y = pou_y + shake_y - 228.5 * pou_scale_y;
+        draw_sprite_ext(global.pou_lentes, 0, pou_x + head_shake_x + shake_x, _glasses_y, pou_scale_x * 0.72, pou_scale_y * 0.72, 0, c_white, _pou_alpha);
+    }
+
+    // 4. Sombrero equipado si existe (con altura correcta en la cabeza)
+    if (variable_global_exists("pou_sombrero") && global.pou_sombrero != -1) {
+        var _hat_y_off = 330;
+        var _hat_scale = 0.78;
+        if (global.pou_sombrero == spr_sombrero_bruja || global.pou_sombrero == spr_sombrero_fiesta) {
+            _hat_y_off = 345;
+            _hat_scale = 0.80;
+        } else if (global.pou_sombrero == spr_sombrero_copa) {
+            _hat_y_off = 320;
+            _hat_scale = 0.76;
+        } else if (global.pou_sombrero == spr_sombrero_lana) {
+            _hat_y_off = 325;
+            _hat_scale = 0.78;
+        } else if (global.pou_sombrero == spr_sombrero_azul) {
+            _hat_y_off = 330;
+            _hat_scale = 0.76;
+        } else if (global.pou_sombrero == spr_sombrero_negro) {
+            _hat_y_off = 330;
+            _hat_scale = 0.78;
+        }
+        var _hat_y = pou_y + shake_y - _hat_y_off * pou_scale_y;
+        draw_sprite_ext(global.pou_sombrero, 0, pou_x + head_shake_x + shake_x, _hat_y, pou_scale_x * _hat_scale, pou_scale_y * _hat_scale, 0, c_white, _pou_alpha);
+    }
+    draw_set_alpha(1.0);
 }
-draw_set_alpha(1.0);
 
 // ========================================================
 // 4. PARTÍCULAS Y TEXTOS FLOTANTES
@@ -281,7 +284,7 @@ if (game_state == state_ready) {
     // Decoración de comida cayendo
     var _fl = dsin(anim_t * 3) * 6;
     draw_sprite_ext(spr_food_cherries, 0, 160, _ry1 + 175 + _fl, 0.9, 0.9, -15, c_white, 1);
-    draw_sprite_ext(spr_pou_emociones, 1, 360, _ry1 + 225, 0.60, 0.60, 0, c_white, 1);
+    draw_sprite_ext(spr_pou_emociones, 1, 360, _ry1 + 225, 0.38, 0.38, 0, c_white, 1);
     draw_sprite_ext(spr_food_apple, 0, 560, _ry1 + 175 - _fl, 0.9, 0.9, 15, c_white, 1);
     
     // Instrucciones en texto limpio ASCII
@@ -370,9 +373,9 @@ if (game_state == state_gameover) {
     draw_set_alpha(1.0);
     
     var _gw1 = 60;
-    var _gy1 = 260;
+    var _gy1 = 230;
     var _gw2 = 660;
-    var _gy2 = 945;
+    var _gy2 = 830;
     
     draw_set_color(_c_pou_shadow);
     draw_roundrect(_gw1 + 3, _gy1 + 5, _gw2 + 3, _gy2 + 5, false);
@@ -390,32 +393,34 @@ if (game_state == state_gameover) {
     // Nuevo récord si corresponde
     if (is_new_record) {
         draw_set_color(make_color_rgb(230, 150, 20));
-        draw_text_transformed(360, _gy1 + 75, "NUEVO RECORD!", 1.4, 1.4, 0);
+        draw_text_transformed(360, _gy1 + 75, "NUEVO RECORD!", 1.35, 1.35, 0);
     }
     
-    // Pou triste en el centro
-    draw_sprite_ext(spr_pou_emociones, 3, 360, _gy1 + 185, 0.60, 0.60, 0, c_white, 1);
+    // Pou triste en el centro (escala proporcionada 0.38 para no tapar el título)
+    draw_sprite_ext(spr_pou_emociones, 3, 360, _gy1 + 215, 0.38, 0.38, 0, c_white, 1);
     
     // Estadísticas
     draw_set_color(_c_pou_text);
-    draw_text_transformed(360, _gy1 + 245, "Comidas Atrapadas: " + string(score_food), 1.4, 1.4, 0);
+    draw_text_transformed(360, _gy1 + 245, "Comidas Atrapadas: " + string(score_food), 1.35, 1.35, 0);
     draw_text_transformed(360, _gy1 + 285, "Mejor Racha Combo: x" + string(max_combo), 1.25, 1.25, 0);
     
     // Monedas ganadas
-    draw_sprite_ext(spr_moneda, 0, 305, _gy1 + 340, 0.7, 0.7, 0, c_white, 1);
+    draw_sprite_ext(spr_moneda, 0, 305, _gy1 + 335, 0.65, 0.65, 0, c_white, 1);
     draw_set_color(make_color_rgb(140, 105, 30));
     draw_set_halign(fa_left);
-    draw_text_transformed(340, _gy1 + 325, "+" + string(coins_earned) + " Monedas", 1.4, 1.4, 0);
+    draw_set_valign(fa_middle);
+    draw_text_transformed(340, _gy1 + 335, "+" + string(coins_earned) + " Monedas", 1.35, 1.35, 0);
     
     draw_set_halign(fa_center);
+    draw_set_valign(fa_top);
     draw_set_color(make_color_rgb(45, 135, 40));
-    draw_text_transformed(360, _gy1 + 380, "Diversion de Pou aumentada!", 1.25, 1.25, 0);
+    draw_text_transformed(360, _gy1 + 375, "Diversion de Pou aumentada!", 1.2, 1.2, 0);
     
     // Botón Reintentar
     var _btn_r_x1 = 360 - 150;
-    var _btn_r_y1 = 770;
+    var _btn_r_y1 = 660;
     var _btn_r_x2 = 360 + 150;
-    var _btn_r_y2 = 835;
+    var _btn_r_y2 = 725;
     var _h_retry = point_in_rectangle(mouse_x, mouse_y, _btn_r_x1, _btn_r_y1, _btn_r_x2, _btn_r_y2);
     
     draw_set_color(make_color_rgb(200, 185, 165));
@@ -431,9 +436,9 @@ if (game_state == state_gameover) {
     
     // Botón Volver a la Sala
     var _btn_b_x1 = 360 - 150;
-    var _btn_b_y1 = 855;
+    var _btn_b_y1 = 740;
     var _btn_b_x2 = 360 + 150;
-    var _btn_b_y2 = 920;
+    var _btn_b_y2 = 805;
     var _h_back = point_in_rectangle(mouse_x, mouse_y, _btn_b_x1, _btn_b_y1, _btn_b_x2, _btn_b_y2);
     
     draw_set_color(_c_pou_shadow);

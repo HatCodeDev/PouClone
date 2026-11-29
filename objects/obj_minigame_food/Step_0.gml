@@ -353,7 +353,7 @@ if (game_state == state_gameover) {
     pou_emotion = 3; // Triste
     
     // Botón Reintentar
-    var _h_retry = point_in_rectangle(mouse_x, mouse_y, 360 - 150, 770, 360 + 150, 835);
+    var _h_retry = point_in_rectangle(mouse_x, mouse_y, 360 - 150, 660, 360 + 150, 725);
     if (mouse_check_button_pressed(mb_left) && _h_retry) {
         score_food = 0;
         coins_earned = 0;
@@ -370,7 +370,7 @@ if (game_state == state_gameover) {
     }
     
     // Botón Volver a la Sala
-    var _h_back = point_in_rectangle(mouse_x, mouse_y, 360 - 150, 855, 360 + 150, 920);
+    var _h_back = point_in_rectangle(mouse_x, mouse_y, 360 - 150, 740, 360 + 150, 805);
     if (mouse_check_button_pressed(mb_left) && _h_back) {
         audio_play_sound(snd_click, 1, false);
         room_goto(rm_sala);

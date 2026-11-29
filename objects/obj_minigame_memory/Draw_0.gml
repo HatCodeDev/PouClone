@@ -430,8 +430,8 @@ if (game_state == state_victory) {
         draw_text_transformed(360, _vy1 + 75, "NUEVO RECORD DE INTENTOS!", 1.35, 1.35, 0);
     }
     
-    // Pou feliz celebrando
-    draw_sprite_ext(spr_pou_emociones, 1, 360, _vy1 + 220, 0.65, 0.65, 0, c_white, 1);
+    // Pou feliz celebrando (escala 0.38 para no solapar texto)
+    draw_sprite_ext(spr_pou_emociones, 1, 360, _vy1 + 215, 0.38, 0.38, 0, c_white, 1);
     
     // Estadísticas
     draw_set_color(_c_pou_text);
