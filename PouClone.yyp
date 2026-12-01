@@ -32,6 +32,7 @@
     {"id":{"name":"obj_minigame_memory","path":"objects/obj_minigame_memory/obj_minigame_memory.yy",},},
     {"id":{"name":"obj_nav","path":"objects/obj_nav/obj_nav.yy",},},
     {"id":{"name":"obj_pou","path":"objects/obj_pou/obj_pou.yy",},},
+    {"id":{"name":"obj_room_bg","path":"objects/obj_room_bg/obj_room_bg.yy",},},
     {"id":{"name":"obj_sala","path":"objects/obj_sala/obj_sala.yy",},},
     {"id":{"name":"rm_bano","path":"rooms/rm_bano/rm_bano.yy",},},
     {"id":{"name":"rm_cocina","path":"rooms/rm_cocina/rm_cocina.yy",},},

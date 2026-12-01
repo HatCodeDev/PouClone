@@ -22,6 +22,11 @@ for (var _i = 0; _i < array_length(rooms_list); _i++) {
 }
 room_title = rooms_list[current_room_index].name;
 
+// Creación dinámica del fondo temático de las habitaciones
+if (!instance_exists(obj_room_bg)) {
+    instance_create_layer(0, 0, "Instances", obj_room_bg);
+}
+
 // Creación dinámica de controladores de cada habitación si no existen
 switch (room) {
     case rm_dormitorio:
